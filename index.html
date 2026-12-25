@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09070c">
+  <title>For You — New Year 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+*{box-sizing:border-box}
+:root{--bg:#09070c;--panel:#151019;--pink:#e8a9c4;--pink2:#b86d91;--gold:#d7bd86;--cream:#f6edf1;--muted:#b8a8b2;--hair:rgba(224,190,207,.18)}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--cream);font-family:"Cairo",sans-serif}
+body{min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 45%,#211421 0%,#100c14 48%,#08070b 100%)}
+button,input{font:inherit}button{cursor:pointer}
+#particles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.noise{position:fixed;inset:0;pointer-events:none;opacity:.035;z-index:1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+.ambient{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(115px);opacity:.12;pointer-events:none;z-index:0}.ambient-a{background:#a13d70;top:-260px;right:-160px}.ambient-b{background:#9b7841;bottom:-290px;left:-170px}
+main{position:relative;z-index:2}
+.screen{min-height:100svh;width:100%;display:none;position:relative;padding:50px 22px 42px;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+.screen.active{display:flex;animation:screenIn .85s cubic-bezier(.2,.7,.2,1) both}
+@keyframes screenIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.brand{display:flex;align-items:center;gap:13px;color:#a995a3;font-size:9px;letter-spacing:3px;direction:ltr;margin-bottom:35px}.brand-line{height:1px;width:28px;background:var(--gold);opacity:.65}
+.gate-emblem{width:70px;height:70px;border:1px solid #d7bd8666;border-radius:50%;display:grid;place-items:center;margin-bottom:24px;box-shadow:0 0 55px #d7bd8619,inset 0 0 24px #d7bd8610;position:relative}
+.gate-emblem:before,.gate-emblem:after{content:"";position:absolute;inset:7px;border:1px solid #e8a9c42b;border-radius:50%}.gate-emblem:after{inset:-7px;border-color:#d7bd8622}
+.gate-emblem span{font:36px Georgia;color:var(--pink)}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold);margin:0 0 12px}
+.display-title{font:400 clamp(44px,10vw,76px)/1.15 "Amiri",serif;margin:0;color:#fff5f8;direction:ltr}
+.display-title i,.serif-heading i{font-style:normal;color:var(--pink)}
+.sub-title{color:#bbaab5;font-size:13px;margin:12px 0 27px}
+.access-panel{width:min(100%,360px);padding:25px 25px 22px;border:1px solid var(--hair);background:linear-gradient(145deg,#ffffff0b,#ffffff03);border-radius:3px 17px 3px 17px;box-shadow:0 22px 90px #0007;backdrop-filter:blur(16px)}
+.access-panel label{display:block;text-align:right;font-size:11px;color:#d4c4ce;margin-bottom:10px}
+.input-shell{position:relative}
+.input-shell input{height:50px;width:100%;border:1px solid #e8a9c43d;background:#0d0a10;color:#fff;text-align:center;direction:ltr;letter-spacing:4px;border-radius:7px;outline:0;padding:0 42px 0 12px}
+.input-shell input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d7bd8612}
+.input-shell button{position:absolute;left:12px;top:11px;border:0;background:none;color:#bca8b5;font-size:17px}
+.error{height:16px;margin:7px 0 1px;color:#f0a4bd;font-size:10px}
+.primary-button{display:inline-flex;align-items:center;justify-content:center;gap:23px;padding:13px 22px;border:1px solid #e4c991;background:linear-gradient(110deg,#b99660,#ead6a5 50%,#b38c54);color:#21151d;font-size:12px;font-weight:800;min-width:170px;box-shadow:0 8px 35px #d7bd861c;transition:transform .25s,filter .25s}
+.primary-button:hover{transform:translateY(-2px);filter:brightness(1.08)}.primary-button b{font-size:18px;font-weight:400;direction:ltr}
+.access-panel .primary-button{width:100%;margin-top:7px}
+.gate-foot{position:absolute;bottom:24px;width:calc(100% - 48px);display:flex;justify-content:space-between;color:#716473;font-size:9px;letter-spacing:2px;direction:ltr}
+.corner-label{position:absolute;top:28px;left:25px;color:#9d8997;font-size:9px;letter-spacing:2px;direction:ltr}.corner-label span{color:var(--gold);padding:0 6px}
+.intro-center{max-width:520px}
+.halo{width:174px;height:174px;border:1px solid #d7bd8640;border-radius:50%;margin:0 auto 28px;display:grid;place-items:center;position:relative;box-shadow:0 0 70px #c8759820}
+.halo:before,.halo:after{content:"";position:absolute;border:1px solid #e8a9c426;border-radius:50%;inset:12px}.halo:after{inset:-9px;border-style:dashed;animation:spin 35s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.halo-inner{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#9e547444,#2b192d);font:66px Georgia;color:var(--pink);text-shadow:0 0 35px #e8a9c477;animation:pulse 2.5s infinite}
+@keyframes pulse{50%{transform:scale(1.08);text-shadow:0 0 50px #e8a9c4aa}}
+.serif-heading{font:400 clamp(40px,8vw,64px)/1.3 "Amiri",serif;margin:0;color:#fff4f8}
+.intro-text{max-width:390px;color:#c3b2bd;font-size:13px;line-height:2.1;margin:14px auto 27px}
+.line-button{background:transparent;border:0;border-bottom:1px solid #d7bd8688;padding:10px 5px;color:#ead8bd;font-size:12px}.line-button span{margin-right:14px;font-size:18px}
+.side-note{position:absolute;bottom:23px;color:#756574;font-size:8px;letter-spacing:2.5px;direction:ltr}
+.letter-wrap{width:min(100%,610px);text-align:right;padding:clamp(28px,6vw,52px);border:1px solid #d7bd8640;background:linear-gradient(145deg,#211723ed,#120e16f2);box-shadow:0 30px 100px #0008;position:relative}
+.letter-wrap:before{content:"";position:absolute;inset:8px;border:1px solid #e8a9c417;pointer-events:none}
+.letter-meta{display:flex;justify-content:space-between;color:#9f8c99;font-size:9px;letter-spacing:2px;direction:ltr;margin-bottom:35px}
+.letter-meta span:last-child{color:var(--gold);font-size:17px}
+.letter-wrap h2{margin:0 0 10px}
+.letter-rule{height:1px;width:70px;background:linear-gradient(90deg,var(--gold),transparent);margin:18px 0 22px}
+.letter-copy{min-height:210px;color:#e1d3dc;font-size:14px;line-height:2.45;white-space:pre-line;margin:0}
+.signature{display:flex;flex-direction:column;gap:5px;border-top:1px solid var(--hair);padding-top:17px;margin-top:20px;color:#a995a3;font-size:11px}
+.signature strong{font-weight:600;color:var(--gold)}
+.continue{margin-top:24px}
+.wishes>.eyebrow{margin-top:14px}
+.wishes-heading{margin-bottom:0}
+.muted-intro{color:#a995a3;font-size:11px;margin:4px 0 22px}
+.wish-stack{width:min(100%,540px);display:grid;gap:11px}
+.wish{display:grid;grid-template-columns:42px 1fr 24px;align-items:center;gap:12px;text-align:right;padding:18px 17px;border:1px solid var(--hair);background:linear-gradient(110deg,#ffffff08,#ffffff02);color:#f5eaf0;transition:border .25s,background .25s}
+.wish:hover,.wish.open{border-color:#d7bd8677;background:#ffffff0c}
+.wish-index{font-size:10px;color:var(--gold);direction:ltr}
+.wish-title{font-size:13px}
+.wish-symbol{font-size:20px;color:var(--gold);transition:transform .3s}
+.wish-message{grid-column:1/-1;max-height:0;overflow:hidden;color:#cbb8c5;font-size:12px;line-height:2.1;transition:max-height .4s,margin .4s}
+.wish.open .wish-message{max-height:240px;margin-top:8px}
+.wish.open .wish-symbol{transform:rotate(45deg)}
+.finale{overflow:hidden}
+.final-aura{position:absolute;width:min(85vw,460px);aspect-ratio:1;border-radius:50%;background:#b24f7c20;filter:blur(80px);top:50%;left:50%;transform:translate(-50%,-54%)}
+.final-center{position:relative;max-width:560px}
+.final-heart{font:110px/1.35 Georgia;color:var(--pink);text-shadow:0 0 60px #e8a9c477;animation:pulse 2.5s infinite}
+.final-arabic{font-size:13px;color:var(--gold);margin:5px 0 0}
+.final-copy{max-width:410px;color:#c7b5c0;font-size:13px;line-height:2.25;margin:18px auto 24px}
+.year-lockup{width:min(100%,340px);margin:0 auto;padding:16px 10px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);display:flex;align-items:center;justify-content:center;gap:13px;direction:ltr;color:#c5b1bd;font-size:10px;letter-spacing:3px}
+.year-lockup strong{font:400 25px "Amiri",serif;color:var(--gold);letter-spacing:1px}
+.final-footnote{color:#9f8b99;font-size:11px;margin:19px 0 8px}
+.restart{border:0;background:none;color:#c6aebd;font-size:11px;text-decoration:underline;text-underline-offset:5px;margin-top:14px}
+.confetti{position:fixed;top:-12px;z-index:5;width:5px;height:10px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(min-width:760px){.screen{padding:60px 35px}.letter-copy{font-size:15px}.access-panel{padding:29px}}
+@media(max-height:700px){.screen{padding-top:65px;padding-bottom:55px}.halo{width:140px;height:140px}.halo-inner{width:90px;height:90px;font-size:54px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+</style>
+</head>
+<body>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="noise"></div>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+
+  <main>
+    <section class="screen gate active" id="gate">
+      <div class="brand"><span class="brand-line"></span><span>AN EXCLUSIVE LITTLE SURPRISE</span><span class="brand-line"></span></div>
+      <div class="gate-emblem"><span>♡</span></div>
+      <p class="eyebrow">A PRIVATE NOTE FOR YOU</p>
+      <h1 class="display-title">A night to <i>remember</i></h1>
+      <p class="sub-title">في بداية سنة جديدة… فيه كلام مخصوص ليكِ</p>
+      <form class="access-panel" id="loginForm">
+        <label for="password">كلمة المرور</label>
+        <div class="input-shell">
+          <input id="password" type="password" placeholder="•• / •• / ••••" autocomplete="off" inputmode="numeric" maxlength="10">
+          <button type="button" id="togglePassword" aria-label="إظهار كلمة المرور">◉</button>
+        </div>
+        <p class="error" id="error" aria-live="polite"></p>
+        <button class="primary-button" type="submit"><span>افتحي رسالتي</span><b>↗</b></button>
+      </form>
+      <div class="gate-foot"><span>EST. WITH LOVE</span><span>2027</span></div>
+    </section>
+
+    <section class="screen intro" id="intro">
+      <div class="corner-label">CHAPTER 01 <span>—</span> A NEW BEGINNING</div>
+      <div class="intro-center">
+        <div class="halo"><div class="halo-inner">♡</div></div>
+        <p class="eyebrow">قبل ما تبدأ السنة الجديدة</p>
+        <h2 class="serif-heading">خليني أقولك<br><i>حاجة من قلبي</i></h2>
+        <p class="intro-text">مش لازم تكون الهدية كبيرة… ساعات كام كلمة صادقة بيكونوا أحلى بداية.</p>
+        <button class="line-button" id="openLetter">اقري رسالتك <span>←</span></button>
+      </div>
+      <div class="side-note">A MOMENT MADE JUST FOR YOU</div>
+    </section>
+
+    <section class="screen letter" id="letter">
+      <div class="corner-label">CHAPTER 02 <span>—</span> THE LETTER</div>
+      <div class="letter-wrap">
+        <div class="letter-meta"><span>DECEMBER 31, 2026</span><span>♡</span></div>
+        <p class="eyebrow">إلى شخص غالي جدًا</p>
+        <h2 class="serif-heading">رسالة <i>ليكي</i></h2>
+        <div class="letter-rule"></div>
+        <p class="letter-copy" id="letterCopy"></p>
+        <div class="signature"><span>بكل الود،</span><strong>من شخص بيتمنالك الخير دائمًا</strong></div>
+      </div>
+      <button class="primary-button continue" id="toWishes"><span>كمّلي</span><b>↗</b></button>
+    </section>
+
+    <section class="screen wishes" id="wishes">
+      <div class="corner-label">CHAPTER 03 <span>—</span> THREE WISHES</div>
+      <p class="eyebrow">A FEW LITTLE WISHES</p>
+      <h2 class="serif-heading wishes-heading">نفسي أشوفك <i>مبسوطة</i></h2>
+      <p class="muted-intro">افتحي كل واحدة وشوفي أنا بتمنالك إيه ♡</p>
+      <div class="wish-stack">
+        <button class="wish" data-message="نفسي قلبك يفضل مرتاح ومطمن، ومفيش حاجة تزعلك أو تشيلك هم. ولو في يوم الدنيا ضايقتك، تفتكري إنك قدّها وإنك تستاهلي كل حاجة حلوة.">
+          <span class="wish-index">01</span><span class="wish-title">قلبك يفضل مبسوط</span><span class="wish-symbol">＋</span><span class="wish-message"></span>
+        </button>
+        <button class="wish" data-message="يا رب كل حاجة نفسك فيها تيجي لحد عندك، وكل حلم بتحلمي بيه أشوفه بيتحقق قدام عينيكي. وتفضلي دايمًا فخورة بنفسك وبكل خطوة بتعمليها.">
+          <span class="wish-index">02</span><span class="wish-title">كل أحلامك تتحقق</span><span class="wish-symbol">＋</span><span class="wish-message"></span>
+        </button>
+        <button class="wish" data-message="ونفسي نعيش سوا أيام كتير حلوة، نضحك فيها من قلبنا، ونعمل ذكريات نفتكرها ونبتسم. وحتى لو قابلتنا أيام صعبة، نفضل فاهمين بعض ومتمسكين بالحلو اللي بينا.">
+          <span class="wish-index">03</span><span class="wish-title">ذكريات حلوة لينا سوا</span><span class="wish-symbol">＋</span><span class="wish-message"></span>
+        </button>
+      </div>
+      <button class="primary-button continue" id="toFinal"><span>آخر رسالة</span><b>↗</b></button>
+    </section>
+
+    <section class="screen finale" id="finale">
+      <div class="final-aura"></div>
+      <div class="corner-label">CHAPTER 04 <span>—</span> THE NEW YEAR</div>
+      <div class="final-center">
+        <div class="final-heart">♡</div>
+        <p class="eyebrow">A BRAND NEW CHAPTER</p>
+        <p class="final-arabic">كل سنة وإنتِ</p>
+        <h2 class="serif-heading"><i>بخير وسعادة</i></h2>
+        <p class="final-copy">يا رب تكون 2027 سنة أحنّ عليكي من كل اللي فات، وتكون مليانة نجاح وطمأنينة وأخبار حلوة تليق بيكي.</p>
+        <div class="year-lockup"><span>HAPPY NEW YEAR</span><strong>2027</strong></div>
+        <p class="final-footnote">دي مجرد بداية… وأتمنى اللي جاي يكون أجمل.</p>
+        <button class="restart" id="restart">↺ ابدئي من جديد</button>
+      </div>
+      <div class="side-note">WITH WARMEST WISHES · 2027</div>
+    </section>
+  </main>
+  <script>
+const PASSWORD = "2027";
+const screens = [...document.querySelectorAll(".screen")];
+const go = id => {
+  screens.forEach(s => s.classList.toggle("active", s.id === id));
+  window.scrollTo({top: 0, behavior: "smooth"});
+};
+
+// Ambient particles: subtle gold and rose lights.
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+let dots = [];
+function resizeCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = innerWidth * dpr;
+  canvas.height = innerHeight * dpr;
+  canvas.style.width = innerWidth + "px";
+  canvas.style.height = innerHeight + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  dots = Array.from({length: Math.min(95, Math.floor(innerWidth / 8))}, () => ({
+    x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+    r: Math.random() * 1.35 + .25, a: Math.random() * .48 + .12,
+    speed: Math.random() * .22 + .04, phase: Math.random() * 6
+  }));
+}
+function drawParticles(t = 0) {
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+  dots.forEach(p => {
+    p.y -= p.speed;
+    if (p.y < -5) { p.y = innerHeight + 5; p.x = Math.random() * innerWidth; }
+    const alpha = p.a * (.65 + .35 * Math.sin(t * .001 + p.phase));
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(230,190,207,${alpha})`; ctx.fill();
+  });
+  requestAnimationFrame(drawParticles);
+}
+addEventListener("resize", resizeCanvas);
+resizeCanvas(); requestAnimationFrame(drawParticles);
+
+const password = document.getElementById("password");
+const error = document.getElementById("error");
+password.addEventListener("input", () => {
+  const d = password.value
+    .replace(/[٠-٩]/g, n => "٠١٢٣٤٥٦٧٨٩".indexOf(n))
+    .replace(/\D/g, "").slice(0, 8);
+  password.value = [d.slice(0, 2), d.slice(2, 4), d.slice(4)].filter(Boolean).join("/");
+});
+document.getElementById("togglePassword").addEventListener("click", () => {
+  password.type = password.type === "password" ? "text" : "password";
+});
+document.getElementById("loginForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (password.value === PASSWORD) {
+    error.textContent = "";
+    go("intro");
+    confetti(32);
+  } else {
+    error.textContent = "كلمة المرور مش صحيحة، حاولي مرة تانية ♡";
+    password.value = "";
+    password.focus();
+  }
+});
+
+document.getElementById("openLetter").addEventListener("click", () => {
+  go("letter"); typeLetter();
+});
+
+const message = `إنتي مش مجرد بنت في حياتي، إنتي الحياة كلها. وأنا من أول يوم اتكلمنا وتعرفنا على بعض فيه، وأنا حاسس إني لقيت الجزء اللي ناقص مني واللي طول عمري بدور عليه. إنتي اللي غيرتي كل حاجة جوايا، خليتيني أحب التفاصيل الصغيرة، وأبطل بعض الحاجات الغلط، وأضحك من قلبي لمجرد إنك ضحكتي وفرحتي.
+
+كل لحظة معاكي بتبقى بالنسبة ليا عمر كامل مليان سعادة. أنا عارف إن الدنيا مش دايمًا سهلة، وإن في مشاكل وخناقات، بس بجد ولا حاجة تستاهل إني أخسرك فيها، لأنك أغلى من أي حاجة وأجمل من أي كلام.
+
+أنا بحبك بطريقة يمكن عمري ما أعرف أوصفها، بس كل اللي أقدر أقوله إنك سبب راحتي وسبب ابتسامتي، وإنك أغلى حلم اتحقق في حياتي. إنتي عارفة إن وجودك في حياتي هو أجمل حاجة حصلتلي من أول يوم عرفتك، والدنيا بقت أهدى كده، كأن ربنا بعتهالي عشان يطمن قلبي.
+
+إنتي الراحة اللي بدور عليها في كل لحظة، والحنية اللي بتنسيني تعب الدنيا. كل ما تبعدي بحس إن في حاجة ناقصاني، وكل ما تضحكي بحس إن الدنيا كلها بتضحكلي.
+
+بحبك في كل حال: في ضحكك وزعلك وصمتك. إنتي مش مجرد حبيبتي، إنتي أنا. 😍💕💕💕`;
+
+let hasTyped = false;
+let timer;
+function typeLetter() {
+  if (hasTyped) return;
+  hasTyped = true;
+  const el = document.getElementById("letterCopy");
+  let i = 0;
+  timer = setInterval(() => {
+    el.textContent = message.slice(0, i++);
+    if (i > message.length) clearInterval(timer);
+  }, 24);
+}
+
+document.getElementById("toWishes").addEventListener("click", () => go("wishes"));
+document.querySelectorAll(".wish").forEach(item => {
+  item.addEventListener("click", () => {
+    const wasOpen = item.classList.contains("open");
+    document.querySelectorAll(".wish").forEach(w => {
+      w.classList.remove("open");
+      w.querySelector(".wish-message").textContent = "";
+    });
+    if (!wasOpen) {
+      item.classList.add("open");
+      item.querySelector(".wish-message").textContent = item.dataset.message;
+    }
+  });
+});
+document.getElementById("toFinal").addEventListener("click", () => {
+  go("finale"); confetti(110);
+});
+document.getElementById("restart").addEventListener("click", () => {
+  clearInterval(timer);
+  hasTyped = false;
+  document.getElementById("letterCopy").textContent = "";
+  document.querySelectorAll(".wish").forEach(w => w.classList.remove("open"));
+  password.value = "";
+  go("gate");
+});
+
+function confetti(count) {
+  const shades = ["#e8a9c4", "#d7bd86", "#f8eaf0", "#b86d91"];
+  for (let i = 0; i < count; i++) {
+    const bit = document.createElement("i");
+    bit.className = "confetti";
+    bit.style.left = Math.random() * 100 + "vw";
+    bit.style.background = shades[Math.floor(Math.random() * shades.length)];
+    bit.style.animationDuration = (2.8 + Math.random() * 3.5) + "s";
+    bit.style.animationDelay = Math.random() * .8 + "s";
+    bit.style.borderRadius = Math.random() > .5 ? "50%" : "1px";
+    document.body.appendChild(bit);
+    setTimeout(() => bit.remove(), 7000);
+  }
+}
+
+</script>
+</body>
+</html>
